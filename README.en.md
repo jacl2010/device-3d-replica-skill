@@ -16,15 +16,6 @@ These screenshots come from **Break The Camera**, a project made using this appr
 
 ![Minolta TC-1 exploded view](assets/tc1-exploded.jpg)
 
-### Checking a viewfinder corner from a fixed angle
-
-[Explore the Hasselblad XPan](https://jacl2010.github.io/Break-The-Camera/#xpan). Both images are model renders. A rear view alone made it hard to tell where the dark trim ended. An oblique view revealed exposed metal between the side panel and the eyepiece. The revised trim wraps around the corner while the eyepiece and flash sync socket remain separately removable.
-
-| Before | After |
-| --- | --- |
-| ![Exposed corner between the side panel and eyepiece](assets/xpan-corner-before.jpg) | ![Trim wrapping from the sync socket to the eyepiece](assets/xpan-corner-after.jpg) |
-
-Compare the silhouette from the same angle, then check the overall dimensions and the positions of other parts. For interactive models, run the full disassembly cycle twice, once with the accessory mounted and once with it detached. Check which state each cycle restores.
 
 ## What it helps with
 

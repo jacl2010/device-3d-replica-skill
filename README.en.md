@@ -2,9 +2,13 @@
 
 [中文](README.md) | English
 
-An AI agent skill for recreating digital devices in 3D from real-world references. Use it to build or correct a specific camera, lens, handheld console, or audio device, or to check an existing model's shape, assembly, and movement.
+A 3D reconstruction skill for coding agents. Use real-world references to build or refine a specific camera, lens, handheld console, or audio device, or to check an existing model’s shape, assembly, and movement.
 
-The skill does not include modeling software or ready-made models. It gives an agent a way to work: research the device, assess what the evidence supports, write a project specification, build the model, and check the final result against the real object. Confirmed details, estimates, and unknowns are recorded separately.
+## Modeling workflow
+
+Start with photos, service manuals, and teardown videos of the same variant. Document how the body panels, internal parts, and drive mechanisms fit together, distinguishing confirmed details from estimates and unknowns. Check proportions and assembly with a rough model, refine it in Blender, then compare its appearance, disassembly, and reassembly with the real device.
+
+The skill includes [modeling and validation tools](references/tools.md). For full GLB projects, the [workflow script](references/harness.md) saves checkpoints so you can resume from the affected stage when references or models change. Install modeling software separately.
 
 ## Demo
 
@@ -27,33 +31,36 @@ These screenshots come from **Break The Camera**, a project made using this appr
 
 The method can be used with Blender, GLB, Three.js, and other workflows; the tools depend on the project. It is not intended for concept-only design or editing a single image.
 
-## Install
+## Setup and usage
 
-For Codex, clone the repository into your personal skills directory:
+Any coding agent that can read project files can follow [SKILL.md](SKILL.md). If your agent supports skill discovery, you can also install the entire folder in its preferred location and use its native invocation syntax.
+
+For a portable setup, run this command from the project root and ask the agent to read the file directly.
 
 ```sh
-git clone https://github.com/jacl2010/device-3d-replica-skill.git ~/.codex/skills/device-3d-replica
+git clone https://github.com/jacl2010/device-3d-replica-skill.git tools/device-3d-replica
 ```
-
-If that directory already exists, check its contents first to avoid overwriting anything. Start a new session after installation, mention `$device-3d-replica` in your request, and provide the device model, variant, desired views or states, and any references you have. For example:
 
 ```text
-Use $device-3d-replica to recreate this camera. First find photos and teardown
-references for the same variant, assess what can be reconstructed, and write
-a project specification before modeling.
+Read tools/device-3d-replica/SKILL.md and follow its workflow to recreate the camera
+in the attachments. Use photos and teardowns of the same variant to assess the body
+and internal parts. Then write the specification, build the model, and verify
+disassembly and reassembly.
 ```
+
+Adjust the path if you installed the skill elsewhere. Web research, image inspection, and script execution each require the corresponding tools and permissions.
 
 ## Contents
 
-- [`SKILL.md`](SKILL.md): research, specification, modeling, and review guidance.
-- [`references/replica-spec.md`](references/replica-spec.md): project specification template.
-- [`scripts/compare_views.py`](scripts/compare_views.py): helper for creating a local reference/render comparison page.
-- [`agents/openai.yaml`](agents/openai.yaml): skill display metadata for Codex.
+- [SKILL.md](SKILL.md) is the workflow entry point.
+- [references/](references/) contains stage guides, the project specification template, and [checkpoint instructions](references/harness.md).
+- [scripts/](scripts/) provides modeling, disassembly, and validation tools. See the [tool guide](references/tools.md) for dependencies.
+- [agents/openai.yaml](agents/openai.yaml) contains optional OpenAI interface settings. Other agents can ignore it.
 
 The comparison script requires Python 3. Match the framing in your renderer first, then run:
 
 ```sh
-python3 scripts/compare_views.py reference.jpg render.png compare.html
+python3 tools/device-3d-replica/scripts/compare_views.py reference.jpg render.png compare.html
 ```
 
 Open the generated page in a browser to compare and overlay the images. The script cannot determine a component's real structure or replace section and motion checks.

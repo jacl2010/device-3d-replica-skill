@@ -1,4 +1,4 @@
 interface:
   display_name: "数码设备高保真三维复刻"
   short_description: "深查拆机与实物资料，先评估并归档规格，再按装配关系建模和验收"
-  default_prompt: "使用 $device-3d-replica 复刻指定设备。先检索实物与拆解资料，给出可还原性评估并整理项目 spec，再按证据建模，核对实拍、分件和运动。"
+  default_prompt: "使用 $device-3d-replica 从资料检索和可还原性评估开始，按检查点完成设备建模、拆解交互与实物对照验收。"

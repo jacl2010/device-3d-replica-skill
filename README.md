@@ -2,9 +2,13 @@
 
 中文 | [English](README.en.md)
 
-一个用于数码设备三维复刻的 AI agent skill。它适合根据实物资料制作或修正指定型号的相机、镜头、掌机和音频设备模型，也适合检查已有模型的外形、拆解关系和运动。
+面向各类编程智能体（Coding Agent）的数码设备三维复刻技能。可根据实物资料制作或修正指定型号的相机、镜头、掌机和音频设备模型，也可检查已有模型的外形、装配关系和运动。
 
-这个 skill 不包含建模软件或现成模型。它给 agent 一套工作方法：先查资料、评估能还原到什么程度，再写项目规格、建模，并从最终交付物回头核对实物。资料不足时，把确认、推定和未知分开记录。
+## 建模工作流
+
+先查阅同版本的实拍、维修手册和拆机视频，确认外壳分件、内部结构和传动关系，把已确认、推定和未知的细节分别写进规格。再用粗模检查比例和装配位置，在 Blender 中细化模型，最后对照实物核验外观、拆解和复位。
+
+Skill 提供[建模与验收工具](references/tools.md)。完整的 GLB 项目可用[工作流脚本](references/harness.md)记录各阶段的检查点。补充资料或修改模型后，可以从受影响的阶段继续。建模软件需另行安装。
 
 ## 演示
 
@@ -16,6 +20,7 @@
 
 ![Minolta TC-1 爆炸布局](assets/tc1-exploded.jpg)
 
+
 ## 适合做什么
 
 - 查找同一型号和版本的规格、维修资料、拆机照片及视频，记录出处和证据缺口。
@@ -26,32 +31,34 @@
 
 适用于 Blender、GLB 或 Three.js 等工作流；具体使用哪些工具取决于项目。纯概念设计或单张图片修饰不需要用这个 skill。
 
-## 安装
+## 安装与使用
 
-以 Codex 为例，将仓库克隆到个人 skills 目录：
+任何能读取项目文件的编程智能体都可以按 [SKILL.md](SKILL.md) 工作。支持自动发现技能的工具也可以按其约定安装整个目录，并使用该工具的调用方式。
+
+通用做法是在项目根目录运行以下命令，然后让智能体直接读取文件。
 
 ```sh
-git clone https://github.com/jacl2010/device-3d-replica-skill.git ~/.codex/skills/device-3d-replica
+git clone https://github.com/jacl2010/device-3d-replica-skill.git tools/device-3d-replica
 ```
-
-如果目标目录已经存在，请先确认其中的内容，避免覆盖。安装后开始一个新会话，在请求中提及 `$device-3d-replica`，并提供设备型号、版本、想看的状态和已有参考资料。例如：
 
 ```text
-使用 $device-3d-replica 复刻这台相机。先查同版本的实拍和拆机资料，
-评估外观和内部结构能还原到什么程度，再整理项目规格并开始建模。
+请阅读 tools/device-3d-replica/SKILL.md，按其中的工作流复刻附件中的相机。
+先根据同版本实拍和拆机资料评估外观与内部结构，再整理规格、建模并验证拆解和复位。
 ```
+
+如果技能放在其他目录，替换示例路径即可。在线检索、读图和运行脚本分别需要相应的工具与权限。
 
 ## 仓库内容
 
-- [`SKILL.md`](SKILL.md)：调研、规格、建模与验收方法。
-- [`references/replica-spec.md`](references/replica-spec.md)：项目规格模板。
-- [`scripts/compare_views.py`](scripts/compare_views.py)：生成本地实拍与渲染图对照页的辅助脚本。
-- [`agents/openai.yaml`](agents/openai.yaml)：Codex 的技能显示信息。
+- [SKILL.md](SKILL.md) 是工作流入口。
+- [references/](references/) 包含阶段指南、规格模板和[检查点用法](references/harness.md)。
+- [scripts/](scripts/) 提供建模、拆解和验收工具，依赖见[工具说明](references/tools.md)。
+- [agents/openai.yaml](agents/openai.yaml) 仅提供可选的 OpenAI 界面配置，其他智能体可忽略。
 
 对照脚本使用 Python 3。先在渲染器中匹配取景，再运行：
 
 ```sh
-python3 scripts/compare_views.py reference.jpg render.png compare.html
+python3 tools/device-3d-replica/scripts/compare_views.py reference.jpg render.png compare.html
 ```
 
 在浏览器中打开生成的页面查看全图和叠加效果。脚本不能判断零件的真实结构，也不能代替剖面和运动检查。
